@@ -13,3 +13,6 @@ lint:
 
 test: lint
 	. env/bin/activate; pytest -vv tests
+
+test_enrich:
+	@. env/bin/activate && cat mock_transcripts.jsonl | python -u enrich_transcripts.py | python validate_schema.py
