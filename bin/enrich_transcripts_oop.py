@@ -1,4 +1,6 @@
 """Enrichment strategies for transcript pipline (Strategy Pattern)."""
+import sys
+import json
 from abc import ABC, abstractmethod
 from google import genai
 
@@ -22,3 +24,27 @@ class GeminiStrategy(LLMStrategy):
         # YOUR CODE HERE — build prompt, call client.models.generate_content,
         # parse response.text, return dict matching the schema
         pass
+
+class TranscriptEnricher:
+    """Orchestrates the enrichment stream, delegating to an injected LLMStrategy."""
+
+    def __init__(self, strategy: LLMStrategy):
+        self.strategy = strategy
+
+    def run_stream(self):
+        """Stream processing framework reading line-by-line text inputs"""
+        for line in sys.stdin:
+            line = line.strip()
+            if not line:
+                continue
+
+            try:
+                payload = json.loads(line)
+                video_id = payload["video_id"]
+                raw_text = payload["raw_text"]
+                result = self.strategy.enrich(video_id, raw_text)
+                sys.stdout.write(json.dumps(result) + "\n")
+                sys.stdout.flush()
+            except Exception as e:
+                sys.stderr.write(f"Failed to parse incoming JSON payload row: {str(e)}\n")
+                sys.stderr.flush()
