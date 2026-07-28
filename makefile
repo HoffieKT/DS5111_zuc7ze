@@ -13,7 +13,7 @@ update: env
 	$(PIP) install -r requirements.txt
 
 lint:
-	$(PYTHON) -m pylint *.py tests/
+	$(PYTHON) -m pylint *.py bin/
 
 test: lint
 	$(PYTHON) -m pytest -vv tests/
