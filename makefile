@@ -23,3 +23,8 @@ run:
 
 test_enrich:
 	cat mock_transcripts.jsonl | $(PYTHON) -u enrich_transcripts.py | $(PYTHON) validate_schema.py
+
+.PHONY: load
+load:
+	@echo "Initiating Cloud Data Warehouse Synchronizer Node..."
+	cat mock_transcripts.jsonl | $(PYTHON) bin/load_snowflake.py
