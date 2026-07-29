@@ -5,4 +5,4 @@ pytest
 python-dotenv
 youtube-transcript-api
 google-genai
-abc
+snowflake-connector-python
