@@ -1,7 +1,7 @@
 import sys
 import io
 import pytest
-from clean_ids import main
+from bin.clean_ids import main
 
 def test_script_execution(monkeypatch, capsys):
     fake_input = io.StringIO("kcFsuxaJ1es\nasd123\n")
